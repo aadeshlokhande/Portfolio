@@ -215,21 +215,6 @@ html[data-theme="light"] .proj a{color:#3f6212}
 .empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
 .countline{color:var(--muted);font-weight:700;font-size:14px;margin-bottom:16px}
 
-/* teaching */
-.teach{background:linear-gradient(135deg,rgba(163,230,53,.12),rgba(45,212,191,.1) 45%,rgba(139,92,246,.14));border:1px solid var(--line);border-radius:32px;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
-.teach-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative;z-index:1}
-.goalbar{height:14px;border-radius:99px;background:rgba(127,140,160,.25);overflow:hidden;margin:14px 0 8px}
-.goalbar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.streak-status{display:flex;align-items:center;gap:10px;margin-top:16px;font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:600;color:var(--teal)}
-html[data-theme="light"] .streak-status{color:#0f766e}
-.daygrid{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;margin-top:14px}
-.day{aspect-ratio:1;border-radius:3.5px;background:rgba(127,140,160,.22);position:relative;transition:transform .25s,opacity .45s}
-.day.on{background:var(--grad);opacity:.15;transform:scale(.55)}
-.daygrid.inview .day.on{opacity:1;transform:scale(1);transition-delay:var(--d,0ms)}
-.day:hover{transform:scale(1.7);z-index:2;transition-delay:0s}
-.day.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--lime);z-index:1;animation:todayPulse 2.2s ease-in-out infinite}
-@keyframes todayPulse{50%{box-shadow:0 0 0 2px var(--bg),0 0 0 6px rgba(163,230,53,.45)}}
-
 /* contact */
 .contact{text-align:center;padding:110px 0 80px}
 .contact h2{font-size:clamp(40px,7vw,78px)}
@@ -249,7 +234,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 110px;color:var(--muted)}
 @media(max-width:960px){
 .navlinks{display:none}#menuBtn{display:grid}.nav .btn{display:none}
 .hero{padding-top:128px}.hero-grid{grid-template-columns:1fr;gap:64px}
-.about-grid,.teach-grid{grid-template-columns:1fr}
+.about-grid{grid-template-columns:1fr}
 .stats{grid-template-columns:repeat(2,1fr)}
 .skills-grid,.feat-grid{grid-template-columns:1fr}
 .proj-grid{grid-template-columns:repeat(2,1fr)}
@@ -264,14 +249,10 @@ section{padding:64px 0 14px}
 .chip-float{font-size:12px;padding:7px 12px}
 .emailbox{border-radius:24px;padding:16px}
 .term-body{min-height:220px}
-.daygrid{grid-template-columns:repeat(20,1fr);gap:3px}
-.day{border-radius:2.5px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 .reveal{opacity:1;transform:none}
-.day.on{opacity:1;transform:none}
-.day.today{animation:none!important}
 #cursorDot,#cursorRing{display:none!important}
 }
 </style>
@@ -285,7 +266,7 @@ section{padding:64px 0 14px}
 <nav class="nav" aria-label="Main">
 <a class="logo magnetic" href="#top">Adesh<i>.</i></a>
 <div class="navlinks" id="navlinks">
-<a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#teaching">Teaching</a><a href="#education">Education</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
 </div>
 <div class="nav-cta">
 <button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark theme">☀️</button>
@@ -294,7 +275,7 @@ section{padding:64px 0 14px}
 </div>
 </nav>
 <div class="mobilemenu" id="mobileMenu">
-<a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#teaching">Teaching</a><a href="#education">Education</a><a href="#contact">Contact →</a>
+<a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact →</a>
 </div>
 </div></header>
 
@@ -431,8 +412,8 @@ section{padding:64px 0 14px}
 <!-- PROJECTS -->
 <section id="projects"><div class="wrap">
 <div class="sec-head reveal"><span class="kicker">// 05 · Project explorer</span>
-<h2>30+ projects.<br/><span class="u">Go explore.</span></h2>
-<p>Filter by category or search — everything here lives on my GitHub.</p></div>
+<h2>23 best projects.<br/><span class="u">Go explore.</span></h2>
+<p>The curated best of the 30+ projects I've built — filter by category or search. Everything here lives on my GitHub.</p></div>
 <div class="explorer-tools reveal">
 <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
 <label class="searchbox">🔍 <input id="search" type="search" placeholder="Search projects…" aria-label="Search projects"/></label>
@@ -441,31 +422,9 @@ section{padding:64px 0 14px}
 <div class="proj-grid" id="projGrid"></div>
 </div></section>
 
-<!-- TEACHING -->
-<section id="teaching"><div class="wrap">
-<div class="teach reveal"><div class="teach-grid">
-<div>
-<span class="kicker">// 06 · Teaching</span>
-<h2 style="margin-top:12px">Python, in the language<br/>you <span class="grad">think in.</span></h2>
-<p style="color:var(--muted);font-size:17px">Launched 21 December 2026: one Python concept every day for 365 days, explained in simple Hindi with concrete examples. Plus “Kaam Ka Tool” — a weekly look at tools that genuinely help students and coders, checked properly before I recommend them.</p>
-<div style="margin-top:26px">
-<div style="display:flex;justify-content:space-between;font-weight:800;flex-wrap:wrap;gap:8px"><span>🎯 Goal: 100K followers</span><span class="mono" style="color:var(--muted)">by 21 Feb 2027 · <span id="goalPct"></span></span></div>
-<div class="goalbar" role="progressbar" aria-label="Progress through the 100K goal sprint" aria-valuemin="0" aria-valuemax="100" id="goalBar"><i id="goalFill"></i></div>
-<p style="color:var(--muted);font-size:14px" id="goalStatus">Day by day, reel by reel — organic growth only.</p>
-</div></div>
-<div>
-<h3 style="font-family:Sora,sans-serif;font-size:20px">The 365-day streak</h3>
-<p style="color:var(--muted);font-size:15px;margin-top:6px">Every square is a day — it lights up on its own, one upload at a time.</p>
-<p class="streak-status"><span class="dotlive" aria-hidden="true"></span><span id="streakStatus" aria-live="polite"></span></p>
-<div class="daygrid" id="dayGrid" aria-hidden="true"></div>
-<div class="tags" style="margin-top:20px"><span class="tag">📅 Daily reels</span><span class="tag">🛠️ Kaam Ka Tool · weekly</span><span class="tag">🎠 Advanced carousels</span></div>
-</div>
-</div></div>
-</div></section>
-
 <!-- EDUCATION -->
 <section id="education"><div class="wrap">
-<div class="sec-head reveal"><span class="kicker">// 07 · Education</span>
+<div class="sec-head reveal"><span class="kicker">// 06 · Education</span>
 <h2>Always<br/><span class="u">learning.</span></h2></div>
 <div class="timeline">
 <article class="tl-item card reveal"><div class="tl-meta"><span class="badge">Pursuing · 2nd year</span></div>
@@ -483,7 +442,7 @@ section{padding:64px 0 14px}
 <!-- CONTACT -->
 <section id="contact" class="contact"><div class="wrap">
 <div class="reveal">
-<span class="kicker">// 08 · Contact</span>
+<span class="kicker">// 07 · Contact</span>
 <h2>Let's build<br/><span class="grad">something solid.</span></h2>
 <p>Have a backend to build, an API to design, or a Python concept you want explained simply? My inbox is open — freelance projects and collaborations welcome.</p>
 <div class="contact-cta">
@@ -573,49 +532,7 @@ else{
  })();
 }
 
-/* teaching streak + goal sprint — auto-updates by IST date, no manual edits */
-var DAY_MS=86400000;
-var SERIES_START=Date.UTC(2026,11,21); /* 21 Dec 2026 = Day 1 */
-var GOAL_TARGET=Date.UTC(2027,1,21);   /* 21 Feb 2027 */
-function istTodayUTC(){
- try{
-  var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
-  var v={};parts.forEach(function(p){v[p.type]=+p.value;});
-  return Date.UTC(v.year,v.month-1,v.day);
- }catch(e){
-  var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
- }
-}
-var elapsedDays=Math.round((istTodayUTC()-SERIES_START)/DAY_MS);
-var litDays=Math.max(0,Math.min(365,elapsedDays+1));
-var dayFmt=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
-var dayGridEl=document.getElementById("dayGrid"),gridHtml="";
-for(var di=0;di<365;di++){
- var isToday=di===elapsedDays;
- gridHtml+='<span class="day'+(di<litDays?" on":"")+(isToday?" today":"")+'" style="--d:'+Math.min(di*12,900)+'ms" title="Day '+(di+1)+" · "+dayFmt.format(new Date(SERIES_START+di*DAY_MS))+(isToday?" · today":"")+'"></span>';
-}
-dayGridEl.innerHTML=gridHtml;
-if(reduced)dayGridEl.classList.add("inview");
-var streakStatus=document.getElementById("streakStatus");
-if(elapsedDays<0){streakStatus.textContent="Starts 21 Dec 2026 · 365 days ahead";}
-else if(litDays>=365&&elapsedDays>364){streakStatus.textContent="365 of 365 · series complete 🎉";}
-else if(litDays===365){streakStatus.textContent="Day 365 of 365 · final day";}
-else{streakStatus.textContent="Day "+litDays+" of 365 · "+(365-litDays)+" days to go";}
-
-/* goal bar = honest time progress through the sprint (no live follower count on a static site) */
-var sprintTotal=Math.round((GOAL_TARGET-SERIES_START)/DAY_MS)+1;
-var sprintDay=elapsedDays+1;
-var goalPct=Math.max(0,Math.min(100,Math.round((sprintDay/sprintTotal)*100)));
-if(elapsedDays<0)goalPct=0;
-document.getElementById("goalPct").textContent=goalPct+"%";
-document.getElementById("goalBar").setAttribute("aria-valuenow",goalPct);
-var goalStatus=document.getElementById("goalStatus");
-if(elapsedDays<0){goalStatus.textContent="The sprint starts 21 Dec 2026 · organic growth only.";}
-else if(sprintDay>sprintTotal){goalStatus.textContent="The "+sprintTotal+"-day sprint is complete — day by day, reel by reel, organic growth only.";}
-else if(sprintDay===sprintTotal){goalStatus.textContent="Day "+sprintDay+" of the "+sprintTotal+"-day sprint · final day · organic growth only.";}
-else{goalStatus.textContent="Day "+sprintDay+" of the "+sprintTotal+"-day sprint · "+(sprintTotal-sprintDay)+" days left · organic growth only.";}
-
-/* reveal + counters + goal */
+/* reveal + counters */
 function animateCount(el){
  var to=+el.getAttribute("data-to"),start=null;
  function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1600,1);
@@ -628,12 +545,10 @@ var io=new IntersectionObserver(function(entries){
   if(!e.isIntersecting)return;
   e.target.classList.add("inview");
   e.target.querySelectorAll(".count").forEach(function(c){if(!c.dataset.done){c.dataset.done=1;reduced?c.textContent=(+c.dataset.to).toLocaleString("en-IN"):animateCount(c);}});
-  if(e.target.querySelector("#goalFill")||e.target.id==="teaching"){var g=document.getElementById("goalFill");if(g)g.style.width=goalPct+"%";}
-  if(dayGridEl&&e.target.contains(dayGridEl))dayGridEl.classList.add("inview");
   io.unobserve(e.target);
  });
 },{threshold:.16});
-document.querySelectorAll(".reveal,.sec-head,#teaching .teach").forEach(function(el){io.observe(el);});
+document.querySelectorAll(".reveal,.sec-head").forEach(function(el){io.observe(el);});
 
 /* projects */
 var GH="https://github.com/aadeshlokhande";
@@ -645,36 +560,29 @@ var projects=[
 {n:"Hotel Management",c:"Web Apps",d:"Hotel management system project.",u:GH+"/Projects"},
 {n:"Zomato Restaurants & Menus APIs",c:"Web Apps",d:"Node.js API projects for restaurant data.",u:GH+"/Projects"},
 {n:"Invoice Project",c:"Web Apps",d:"A neat little invoicing mini-app.",u:GH+"/Projects"},
-{n:"Django To-Do",c:"Web Apps",d:"Classic to-do app, Django style.",u:GH+"/Projects"},
-{n:"ICE & AIPSCC",c:"Web Apps",d:"B.Voc final-year projects.",u:GH+"/Projects"},
 {n:"Portfolio Website",c:"Web Apps",d:"My personal portfolio site (the one before this one).",u:GH+"/Portfolio"},
 {n:"Smart Text Expander",c:"Chrome Extensions",d:"Published on the Chrome Web Store — triggers, dynamic variables, local-first privacy.",u:GH+"/Chrome-Extensions"},
-{n:"TextExpander",c:"Chrome Extensions",d:"The earlier version of the text expander.",u:GH+"/Chrome-Extensions"},
 {n:"Universal Page Styler",c:"Chrome Extensions",d:"Style any web page right from a popup.",u:GH+"/Chrome-Extensions"},
-{n:"DarkView · ScreenshotTool · WebEdit",c:"Chrome Extensions",d:"More extension experiments — dark mode, screenshots, in-page editing.",u:GH+"/Chrome-Extensions"},
+{n:"DarkView",c:"Chrome Extensions",d:"Dark mode for any web page, one click away.",u:GH+"/Chrome-Extensions"},
+{n:"ScreenshotTool",c:"Chrome Extensions",d:"Capture page screenshots straight from the browser.",u:GH+"/Chrome-Extensions"},
+{n:"WebEdit",c:"Chrome Extensions",d:"Edit any web page in place, right in the browser.",u:GH+"/Chrome-Extensions"},
 {n:"Telegram Bot",c:"Bots & Automation",d:"A Telegram bot written in Python.",u:GH},
 {n:"Manthan Chatbot",c:"Bots & Automation",d:"Python chatbot experiment.",u:GH},
 {n:"Flipkart & Amazon Scrapers",c:"Bots & Automation",d:"Web-scraping practice on real marketplaces.",u:GH},
-{n:"Selenium Automation",c:"Bots & Automation",d:"Browser-automation demos with Selenium.",u:GH},
 {n:"GadgetsInsta",c:"Bots & Automation",d:"Instagram / gadgets experiment.",u:GH},
 {n:"Amazon Sales Dashboard",c:"Data",d:"Power BI dashboard over 20K rows of Amazon sales data.",u:GH+"/Amazon-Sales-Dashboard-PowerBi"},
 {n:"Data Science Practice",c:"Data",d:"Python data science, NumPy and notebooks.",u:GH},
-{n:"SQL Practice",c:"Data",d:"SQL queries and Python + SQL exercises.",u:GH},
-{n:"Tic-Tac-Toe",c:"Mini Apps",d:"The classic game, coded from scratch.",u:GH+"/Projects"},
-{n:"To-Do List CLI",c:"Mini Apps",d:"Command-line task manager.",u:GH+"/Projects"},
-{n:"Periodic Table",c:"Mini Apps",d:"Interactive periodic table mini-app.",u:GH+"/Projects"},
-{n:"MagicBox & VideoEnglish",c:"Mini Apps",d:"Fun mini-apps from the Projects collection.",u:GH+"/Projects"},
-{n:"PythonFiles",c:"Learning",d:"1,000+ Python files — courses, DSA, Django notes, data science, Tkinter & practice.",u:GH+"/PythonFiles"},
-{n:"CProgramming",c:"Learning",d:"400+ C programs and stack implementations.",u:GH+"/CProgramming"},
-{n:"CPP",c:"Learning",d:"C++ practice and notes.",u:GH+"/CPP"},
-{n:"MCA Archive",c:"Learning",d:"Semester-wise MCA coursework — DSA to cyber security.",u:GH+"/MCA"},
-{n:"Bvoc Archive",c:"Learning",d:"B.Voc Software Development, all 6 semesters.",u:GH+"/Bvoc"}
+{n:"MagicBox",c:"Mini Apps",d:"A fun mini-app from the Projects collection.",u:GH+"/Projects"},
+{n:"VideoEnglish",c:"Mini Apps",d:"English-learning mini-app from the Projects collection.",u:GH+"/Projects"},
+{n:"PythonFiles",c:"Learning Archives",d:"1,000+ Python files — courses, DSA, Django notes, data science, Tkinter & practice.",u:GH+"/PythonFiles"},
+{n:"CProgramming",c:"Learning Archives",d:"400+ C programs and stack implementations.",u:GH+"/CProgramming"}
 ];
-var cats=["All","Web Apps","Chrome Extensions","Bots & Automation","Data","Mini Apps","Learning"];
+var cats=["All","Web Apps","Chrome Extensions","Bots & Automation","Data","Mini Apps","Learning Archives"];
 var activeCat="All",query="";
 var filtersEl=document.getElementById("filters"),grid=document.getElementById("projGrid"),countline=document.getElementById("countline");
 cats.forEach(function(cat){
- var b=document.createElement("button");b.className="filter"+(cat==="All"?" active":"");b.textContent=cat;
+ var n=cat==="All"?projects.length:projects.filter(function(p){return p.c===cat;}).length;
+ var b=document.createElement("button");b.className="filter"+(cat==="All"?" active":"");b.textContent=cat+" ("+n+")";
  b.addEventListener("click",function(){activeCat=cat;filtersEl.querySelectorAll(".filter").forEach(function(x){x.classList.remove("active");});b.classList.add("active");renderProjects();});
  filtersEl.appendChild(b);
 });
@@ -712,7 +620,7 @@ tick();setInterval(tick,1000);
 
 /* scroll: progress, toTop, active nav */
 var progress=document.getElementById("progress"),toTop=document.getElementById("toTop");
-var sections=["about","experience","work","projects","teaching","education","contact"];
+var sections=["about","experience","work","projects","education","contact"];
 function onScroll(){
  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  progress.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
