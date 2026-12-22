@@ -64,7 +64,7 @@ header{position:fixed;top:14px;left:0;right:0;z-index:100}
 .logo{font-family:Sora,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.03em}
 .logo i{font-style:normal;color:var(--lime)}
 .navlinks{display:flex;gap:4px}
-.navlinks a{padding:10px 13px;border-radius:99px;font-weight:700;font-size:14px;color:var(--muted);transition:.25s;position:relative}
+.navlinks a{padding:10px 11px;border-radius:99px;font-weight:700;font-size:13.5px;color:var(--muted);transition:.25s;position:relative}
 .navlinks a:hover,.navlinks a.active{color:var(--text);background:var(--card2)}
 .nav-cta{display:flex;align-items:center;gap:8px}
 .iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;transition:.25s;background:var(--card)}
@@ -209,9 +209,51 @@ html[data-theme="light"] .badge.violet{color:#6d28d9}
 .proj .cat{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
 .proj h3{font-size:20px;margin:0}
 .proj p{font-size:15px;flex:1}
-.proj a{font-weight:800;color:var(--lime);display:inline-flex;gap:6px;align-items:center;padding:8px 0;transition:gap .25s}
-html[data-theme="light"] .proj a{color:#3f6212}
-.proj a:hover{gap:11px}
+.proj .proj-cta{font-weight:800;color:var(--lime);display:inline-flex;gap:6px;align-items:center;padding:8px 0;transition:gap .25s}
+html[data-theme="light"] .proj .proj-cta{color:#3f6212}
+.proj:hover .proj-cta{gap:11px}
+a.card{display:block}
+a.feat:focus-visible,a.proj:focus-visible,a.service:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.feat .feat-cta{display:inline-flex;gap:7px;align-items:center;margin-top:18px;font-weight:800;color:var(--lime);transition:gap .25s}
+html[data-theme="light"] .feat .feat-cta{color:#3f6212}
+.feat:hover .feat-cta{gap:12px}
+.feat .soon{display:inline-flex;gap:7px;align-items:center;margin-top:18px;font-weight:800;color:var(--muted)}
+
+/* whatsapp */
+.btn-wa{background:linear-gradient(92deg,#25d366,#128c7e);color:#04150c;box-shadow:0 12px 34px rgba(37,211,102,.35)}
+.btn-wa:hover{box-shadow:0 18px 44px rgba(37,211,102,.45)}
+.wa-ic{width:21px;height:21px;flex:0 0 auto}
+#waFloat{position:fixed;right:20px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:95;display:flex;align-items:center;gap:0;height:58px;padding:0 15px;border-radius:99px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;box-shadow:0 16px 40px rgba(18,140,126,.45);transition:transform .3s,box-shadow .3s}
+#waFloat .wa-ic{width:30px;height:30px}
+#waFloat .wa-label{max-width:0;overflow:hidden;white-space:nowrap;font-weight:800;font-size:15px;opacity:0;transition:max-width .4s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .4s}
+#waFloat:hover,#waFloat:focus-visible{transform:translateY(-3px);box-shadow:0 22px 48px rgba(18,140,126,.55)}
+#waFloat:hover .wa-label,#waFloat:focus-visible .wa-label{max-width:180px;opacity:1;margin-left:10px}
+#waFloat::after{content:"";position:absolute;inset:0;border-radius:99px;border:2px solid rgba(37,211,102,.65);animation:waPulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes waPulse{0%{transform:scale(1);opacity:.8}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
+@media(max-width:580px){#waFloat{right:16px;height:56px;padding:0 13px}#waFloat .wa-label{display:none}}
+
+/* services */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.service{padding:30px;transform-style:preserve-3d;will-change:transform}
+.service::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(37,211,102,.15),transparent 65%);opacity:0;transition:.3s;pointer-events:none}
+.service:hover::after{opacity:1}
+.service .icon{font-size:38px;display:block;margin-bottom:12px;transition:.35s}
+.service:hover .icon{transform:scale(1.14) rotate(-6deg)}
+.service h3{font-size:24px}
+.service .tags{margin-top:16px}
+.service .tag{font-size:13px;padding:6px 12px}
+.service .svc-cta{display:inline-flex;gap:8px;align-items:center;margin-top:20px;font-weight:800;color:#25d366;transition:gap .25s}
+html[data-theme="light"] .service .svc-cta{color:#0b7a55}
+.service:hover .svc-cta{gap:13px}
+.service .svc-cta .wa-ic{width:19px;height:19px}
+@media(max-width:960px){.services-grid{grid-template-columns:1fr}}
+
+/* contact whatsapp card */
+.wa-card{margin:26px auto 0;max-width:620px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;text-align:left;padding:22px 26px;border:1px solid rgba(37,211,102,.45);border-radius:var(--radius);background:linear-gradient(135deg,rgba(37,211,102,.13),rgba(18,140,126,.08));transition:.3s}
+.wa-card:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(18,140,126,.3)}
+.wa-card .wa-num{font-family:Sora,sans-serif;font-size:clamp(20px,3.4vw,27px);font-weight:800;letter-spacing:.01em}
+.wa-card small{display:block;color:var(--muted);font-weight:700;font-size:14px}
+@media(max-width:580px){.wa-card{justify-content:center;text-align:center}}
 .empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
 .countline{color:var(--muted);font-weight:700;font-size:14px;margin-bottom:16px}
 
@@ -225,7 +267,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 110px;color:var(--muted)}
 .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 .foot a{font-weight:800;padding:10px 6px;transition:.25s}
 .foot a:hover{color:var(--teal)}
-#toTop{position:fixed;right:20px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;border-radius:50%;background:var(--grad);color:#06130d;font-size:20px;font-weight:800;box-shadow:var(--shadow);display:none;z-index:90;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+#toTop{position:fixed;right:23px;bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;border-radius:50%;background:var(--grad);color:#06130d;font-size:20px;font-weight:800;box-shadow:var(--shadow);display:none;z-index:90;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
 #toTop.show{display:block}
 #toTop:hover{transform:translateY(-4px)}
 #toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#0c1a12;color:#d9f99d;border:1px solid rgba(163,230,53,.5);padding:14px 24px;border-radius:99px;font-weight:800;z-index:150;transition:.45s cubic-bezier(.2,.9,.3,1.2);box-shadow:var(--shadow);max-width:92vw;text-align:center}
@@ -254,10 +296,12 @@ section{padding:64px 0 14px}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 .reveal{opacity:1;transform:none}
 #cursorDot,#cursorRing{display:none!important}
+#waFloat::after{display:none}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="icon-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.06L2 22l5.08-1.33A9.96 9.96 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/><path fill="#128c7e" transform="translate(5.4 5.4) scale(.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol></svg>
 <div class="aurora" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <div id="progress" aria-hidden="true"></div>
 <div id="cursorDot" aria-hidden="true"></div><div id="cursorRing" aria-hidden="true"><span>View</span></div>
@@ -266,16 +310,16 @@ section{padding:64px 0 14px}
 <nav class="nav" aria-label="Main">
 <a class="logo magnetic" href="#top">Adesh<i>.</i></a>
 <div class="navlinks" id="navlinks">
-<a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
 </div>
 <div class="nav-cta">
 <button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark theme">☀️</button>
-<a class="btn btn-primary magnetic" href="#contact">Hire me →</a>
+<a class="btn btn-wa magnetic" data-cursor="Chat" href="https://wa.me/917058232826?text=Hi%20Adesh!%20I%20saw%20your%20portfolio%20and%20wanted%20to%20talk%20about%20a%20project." target="_blank" rel="noopener"><svg class="wa-ic" aria-hidden="true"><use href="#icon-wa"/></svg> Hire me</a>
 <button class="iconbtn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
 </div>
 </nav>
 <div class="mobilemenu" id="mobileMenu">
-<a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact →</a>
+<a href="#about">About</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact →</a>
 </div>
 </div></header>
 
@@ -294,6 +338,7 @@ section{padding:64px 0 14px}
 <p class="lead">Backend Python developer crafting scalable, secure systems with Django, Flask &amp; FastAPI — and a programming educator making Python feel simple in Hindi. Structure, optimisation, reliability: that's how I think, and how I ship.</p>
 <div class="hero-cta">
 <a class="btn btn-primary magnetic" href="#work">See my work ↓</a>
+<a class="btn btn-wa magnetic" data-cursor="Chat" href="https://wa.me/917058232826?text=Hi%20Adesh!%20I%20saw%20your%20portfolio%20and%20wanted%20to%20talk%20about%20a%20project." target="_blank" rel="noopener"><svg class="wa-ic" aria-hidden="true"><use href="#icon-wa"/></svg> Chat on WhatsApp</a>
 <a class="btn btn-ghost magnetic" href="https://github.com/aadeshlokhande" target="_blank" rel="noopener">⌘ GitHub profile ↗</a>
 </div>
 <div class="hero-meta"><span>🎓 MCA, 2nd year</span><span>🐍 Python-first</span><span>🧩 1 published Chrome extension</span><span>📄 1 published paper</span></div>
@@ -354,9 +399,42 @@ section{padding:64px 0 14px}
 </div>
 </div></section>
 
+<!-- SERVICES -->
+<section id="services"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker">// 03 · Services</span>
+<h2>What I can<br/><span class="u">build for you.</span></h2>
+<p>Tap any card — it opens a WhatsApp chat with me, message already written. No forms, no waiting.</p></div>
+<div class="services-grid">
+<a class="card service reveal" data-cursor="Chat" href="https://wa.me/917058232826?text=Hi%20Adesh!%20I%20need%20a%20backend%2FAPI%20built.%20Can%20we%20discuss%3F" target="_blank" rel="noopener" aria-label="Chat on WhatsApp about Backend and APIs">
+<span class="icon">🏗️</span><h3>Backend &amp; APIs</h3>
+<p>Scalable, secure server-side systems — REST APIs, authentication and database design that stay reliable in production.</p>
+<div class="tags"><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">FastAPI</span><span class="tag">REST</span><span class="tag">JWT</span><span class="tag">Databases</span></div>
+<span class="svc-cta"><svg class="wa-ic" aria-hidden="true"><use href="#icon-wa"/></svg> Discuss on WhatsApp <span>→</span></span>
+</a>
+<a class="card service reveal d1" data-cursor="Chat" href="https://wa.me/917058232826?text=Hi%20Adesh!%20I%20want%20a%20Chrome%20extension%20built.%20Can%20we%20discuss%3F" target="_blank" rel="noopener" aria-label="Chat on WhatsApp about Chrome Extensions">
+<span class="icon">🧩</span><h3>Chrome Extensions</h3>
+<p>Sharp little productivity tools for the browser — built local-first, so your data stays on your machine, not on a server.</p>
+<div class="tags"><span class="tag">Manifest V3</span><span class="tag">JavaScript</span><span class="tag">Local-first privacy</span><span class="tag">Web Store publishing</span></div>
+<span class="svc-cta"><svg class="wa-ic" aria-hidden="true"><use href="#icon-wa"/></svg> Discuss on WhatsApp <span>→</span></span>
+</a>
+<a class="card service reveal" data-cursor="Chat" href="https://wa.me/917058232826?text=Hi%20Adesh!%20I%20need%20automation%20or%20a%20bot%20built.%20Can%20we%20discuss%3F" target="_blank" rel="noopener" aria-label="Chat on WhatsApp about Automation and Bots">
+<span class="icon">🤖</span><h3>Automation &amp; Bots</h3>
+<p>Repetitive work, automated — Telegram bots, web scraping and browser automation that save hours every week.</p>
+<div class="tags"><span class="tag">Telegram bots</span><span class="tag">Web scraping</span><span class="tag">Selenium</span><span class="tag">Python scripts</span></div>
+<span class="svc-cta"><svg class="wa-ic" aria-hidden="true"><use href="#icon-wa"/></svg> Discuss on WhatsApp <span>→</span></span>
+</a>
+<a class="card service reveal d1" data-cursor="Chat" href="https://wa.me/917058232826?text=Hi%20Adesh!%20I%20want%20to%20learn%20Python.%20Can%20we%20discuss%3F" target="_blank" rel="noopener" aria-label="Chat on WhatsApp about Python Teaching">
+<span class="icon">🎙️</span><h3>Python Teaching</h3>
+<p>Python explained concept-first, in simple Hindi — mentoring and learning content that makes coding stop feeling intimidating.</p>
+<div class="tags"><span class="tag">Hindi</span><span class="tag">Concept-first</span><span class="tag">Mentoring</span><span class="tag">Daily content</span></div>
+<span class="svc-cta"><svg class="wa-ic" aria-hidden="true"><use href="#icon-wa"/></svg> Discuss on WhatsApp <span>→</span></span>
+</a>
+</div>
+</div></section>
+
 <!-- EXPERIENCE -->
 <section id="experience"><div class="wrap">
-<div class="sec-head reveal"><span class="kicker">// 03 · Experience</span>
+<div class="sec-head reveal"><span class="kicker">// 04 · Experience</span>
 <h2>Real work,<br/><span class="u">real production.</span></h2></div>
 <div class="timeline">
 <article class="tl-item card reveal">
@@ -379,28 +457,30 @@ section{padding:64px 0 14px}
 
 <!-- FEATURED -->
 <section id="work"><div class="wrap">
-<div class="sec-head reveal"><span class="kicker">// 04 · Featured work</span>
+<div class="sec-head reveal"><span class="kicker">// 05 · Featured work</span>
 <h2>Things I've shipped<br/>&amp; <span class="u">things I'm shipping.</span></h2></div>
 <div class="feat-grid">
-<article class="card feat reveal" data-cursor="View"><div class="feat-inner">
+<a class="card feat reveal" data-cursor="View" href="https://chromewebstore.google.com/detail/fciblaeipphkocpidiknmnndcnedjjjk" target="_blank" rel="noopener" aria-label="Smart Text Expander on the Chrome Web Store (opens in new tab)"><div class="feat-inner">
 <span class="num">01 · LIVE ON CHROME WEB STORE</span><span class="icon">⚡</span>
 <h3>Smart Text Expander</h3>
 <p>Type a short trigger, get the full text instantly. Dynamic variables (date, time, clipboard), custom placeholders, categories and site restrictions — with 100% local storage, no account, and JSON backup/restore. Privacy-first by design.</p>
 <div class="tags"><span class="tag">Chrome Extension</span><span class="tag">Manifest V3</span><span class="tag">JavaScript</span><span class="tag">Local-first</span></div>
-</div></article>
-<article class="card feat reveal d1" data-cursor="View"><div class="feat-inner">
+<span class="feat-cta">Open on Chrome Web Store <span>↗</span></span>
+</div></a>
+<article class="card feat reveal d1" data-cursor="Soon"><div class="feat-inner">
 <span class="num">02 · IN DEVELOPMENT</span><span class="icon">💸</span>
 <h3>HisabFlow</h3>
 <p>An Android expense manager that also splits group expenses — kharcha track karo, doston ke saath split karo. Icon and Play Store graphics are ready; my Google Play developer account is registered as <b>Code.Karoo</b>.</p>
 <div class="tags"><span class="tag">Android</span><span class="tag">Expense tracking</span><span class="tag">Group splits</span></div>
+<span class="soon">⏳ Coming soon on Google Play</span>
 </div></article>
-<article class="card feat reveal" data-cursor="View"><div class="feat-inner">
+<article class="card feat reveal"><div class="feat-inner">
 <span class="num">03 · PUBLISHED PAPER · DEC 2026</span><span class="icon">📄</span>
 <h3>SmartSpend</h3>
 <p>Published research on an integrated personal + group expense-management system — the thinking that also powers HisabFlow's approach to shared money.</p>
 <div class="tags"><span class="tag">Research</span><span class="tag">Fintech</span><span class="tag">System design</span></div>
 </div></article>
-<article class="card feat reveal d1" data-cursor="View"><div class="feat-inner">
+<article class="card feat reveal d1"><div class="feat-inner">
 <span class="num">04 · EVERY SINGLE DAY</span><span class="icon">🎬</span>
 <h3>365-Day Python-in-Hindi Series</h3>
 <p>A daily reel teaching one Python concept in simple Hindi, a weekly “Kaam Ka Tool” episode reviewing genuinely useful tools for students &amp; coders, and intermediate/advanced carousels. Goal: 100K followers by 21 Feb 2027 — organically, no fake followers.</p>
@@ -411,7 +491,7 @@ section{padding:64px 0 14px}
 
 <!-- PROJECTS -->
 <section id="projects"><div class="wrap">
-<div class="sec-head reveal"><span class="kicker">// 05 · Project explorer</span>
+<div class="sec-head reveal"><span class="kicker">// 06 · Project explorer</span>
 <h2>23 best projects.<br/><span class="u">Go explore.</span></h2>
 <p>The curated best of the 30+ projects I've built — filter by category or search. Everything here lives on my GitHub.</p></div>
 <div class="explorer-tools reveal">
@@ -424,7 +504,7 @@ section{padding:64px 0 14px}
 
 <!-- EDUCATION -->
 <section id="education"><div class="wrap">
-<div class="sec-head reveal"><span class="kicker">// 06 · Education</span>
+<div class="sec-head reveal"><span class="kicker">// 07 · Education</span>
 <h2>Always<br/><span class="u">learning.</span></h2></div>
 <div class="timeline">
 <article class="tl-item card reveal"><div class="tl-meta"><span class="badge">Pursuing · 2nd year</span></div>
@@ -442,15 +522,20 @@ section{padding:64px 0 14px}
 <!-- CONTACT -->
 <section id="contact" class="contact"><div class="wrap">
 <div class="reveal">
-<span class="kicker">// 07 · Contact</span>
+<span class="kicker">// 08 · Contact</span>
 <h2>Let's build<br/><span class="grad">something solid.</span></h2>
-<p>Have a backend to build, an API to design, or a Python concept you want explained simply? My inbox is open — freelance projects and collaborations welcome.</p>
+<p>Have a backend to build, an API to design, or a Python concept you want explained simply? WhatsApp is the fastest way to reach me — freelance projects and collaborations welcome.</p>
 <div class="contact-cta">
+<a class="btn btn-wa magnetic" data-cursor="Chat" href="https://wa.me/917058232826?text=Hi%20Adesh!%20I%20saw%20your%20portfolio%20and%20wanted%20to%20talk%20about%20a%20project." target="_blank" rel="noopener"><svg class="wa-ic" aria-hidden="true"><use href="#icon-wa"/></svg> Chat on WhatsApp</a>
 <a class="btn btn-primary magnetic" href="mailto:aadeshlokhande11@gmail.com">✉️ Email me</a>
 <a class="btn btn-ghost magnetic" href="https://github.com/aadeshlokhande" target="_blank" rel="noopener">⌘ GitHub ↗</a>
 <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/aadesh-lokhande/" target="_blank" rel="noopener">in LinkedIn ↗</a>
 </div>
-<div><span class="emailbox">aadeshlokhande11@gmail.com <button class="btn btn-primary" id="copyBtn" style="padding:10px 18px">Copy email</button></span></div>
+<a class="wa-card" data-cursor="Chat" href="https://wa.me/917058232826?text=Hi%20Adesh!%20I%20saw%20your%20portfolio%20and%20wanted%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Adesh on WhatsApp at +91 70582 32826">
+<span><small>Direct WhatsApp — fastest reply</small><span class="wa-num">+91 70582 32826</span></span>
+<span class="btn btn-wa"><svg class="wa-ic" aria-hidden="true"><use href="#icon-wa"/></svg> Message me →</span>
+</a>
+<div><span class="emailbox">aadeshlokhande11@gmail.com <button class="btn btn-primary" id="copyBtn" data-cursor="Copy" style="padding:10px 18px">Copy email</button></span></div>
 </div>
 </div></section>
 </main>
@@ -458,11 +543,12 @@ section{padding:64px 0 14px}
 <footer><div class="wrap"><div class="foot">
 <span><b style="font-family:Sora,sans-serif;color:var(--text)">Adesh.</b> © <span id="year"></span> Adesh Lokhande · Pune, India</span>
 <span class="mono" id="istClock">--:--:-- IST</span>
-<span><a href="#about">About</a><a href="#projects">Projects</a><a href="https://github.com/aadeshlokhande" target="_blank" rel="noopener">GitHub ↗</a></span>
+<span><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="https://github.com/aadeshlokhande" target="_blank" rel="noopener">GitHub ↗</a><button id="shareBtn" style="font-weight:800;padding:10px 6px;min-height:44px">Share this site ↗</button></span>
 </div>
 <p style="margin-top:16px;font-size:14px">Built with Python-brain energy: turning bugs into features, one commit at a time. 🐍</p>
 </div></footer>
 
+<a id="waFloat" data-cursor="Chat" href="https://wa.me/917058232826?text=Hi%20Adesh!%20I%20saw%20your%20portfolio%20and%20wanted%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Adesh on WhatsApp"><svg class="wa-ic" aria-hidden="true"><use href="#icon-wa"/></svg><span class="wa-label">Chat on WhatsApp</span></a>
 <button id="toTop" aria-label="Back to top">↑</button>
 <div id="toast" role="status" aria-live="polite">✓ Email copied!</div>
 
@@ -594,7 +680,7 @@ function renderProjects(){
  countline.textContent="Showing "+list.length+" of "+projects.length+" projects"+(activeCat!=="All"?" in "+activeCat:"");
  if(!list.length){grid.innerHTML='<div class="empty">🔍 Kuch nahi mila — try a different search or category.</div>';return;}
  grid.innerHTML=list.map(function(p,i){
-  return '<article class="card proj" style="animation-delay:'+(i*45)+'ms" data-cursor="View"><span class="cat">'+p.c+'</span><h3>'+p.n+'</h3><p>'+p.d+'</p><a href="'+p.u+'" target="_blank" rel="noopener">View on GitHub <span>→</span></a></article>';
+  return '<a class="card proj" style="animation-delay:'+(i*45)+'ms" data-cursor="View" href="'+p.u+'" target="_blank" rel="noopener" aria-label="'+p.n+' on GitHub (opens in new tab)"><span class="cat">'+p.c+'</span><h3>'+p.n+'</h3><p>'+p.d+'</p><span class="proj-cta">View on GitHub <span>→</span></span></a>';
  }).join("");
  bindCursorTargets();
 }
@@ -610,6 +696,16 @@ document.getElementById("copyBtn").addEventListener("click",function(){
  }else{showToast(email);}
 });
 
+/* share */
+document.getElementById("shareBtn").addEventListener("click",function(){
+ var url="https://aadeshlokhande.github.io/Portfolio/";
+ var data={title:"Adesh Lokhande — Backend Python Developer & Educator",text:"I build backends. I teach Python in Hindi.",url:url};
+ if(navigator.share){navigator.share(data).catch(function(){});}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){showToast("✓ Site link copied — share it anywhere!");},function(){showToast(url);});
+ }else{showToast(url);}
+});
+
 /* IST clock + year */
 document.getElementById("year").textContent=new Date().getFullYear();
 function tick(){
@@ -620,7 +716,7 @@ tick();setInterval(tick,1000);
 
 /* scroll: progress, toTop, active nav */
 var progress=document.getElementById("progress"),toTop=document.getElementById("toTop");
-var sections=["about","experience","work","projects","education","contact"];
+var sections=["about","services","experience","work","projects","education","contact"];
 function onScroll(){
  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  progress.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
@@ -645,11 +741,11 @@ if(fine&&!reduced){
    el.style.transform="translate("+((e.clientX-r.left-r.width/2)*.22)+"px,"+((e.clientY-r.top-r.height/2)*.32)+"px)";});
   el.addEventListener("mouseleave",function(){el.style.transform="";});
  });
- document.querySelectorAll(".feat,.stat").forEach(function(card){
+ document.querySelectorAll(".feat,.stat,.service").forEach(function(card){
   card.addEventListener("mousemove",function(e){var r=card.getBoundingClientRect();
    var x=e.clientX-r.left,y=e.clientY-r.top;
    card.style.setProperty("--mx",(x/r.width*100)+"%");card.style.setProperty("--my",(y/r.height*100)+"%");
-   if(card.classList.contains("feat"))card.style.transform="perspective(900px) rotateX("+((y/r.height-.5)*-6)+"deg) rotateY("+((x/r.width-.5)*6)+"deg) translateY(-4px)";
+   if(card.classList.contains("feat")||card.classList.contains("service"))card.style.transform="perspective(900px) rotateX("+((y/r.height-.5)*-6)+"deg) rotateY("+((x/r.width-.5)*6)+"deg) translateY(-4px)";
   });
   card.addEventListener("mouseleave",function(){card.style.transform="";});
  });
@@ -661,15 +757,15 @@ if(fine&&!reduced){
 }
 function bindCursorTargets(){
  if(!fine||reduced)return;
- document.querySelectorAll("a,button,.tag,.filter,input").forEach(function(el){
-  if(el.dataset.cb)return;el.dataset.cb=1;
-  el.addEventListener("mouseenter",function(){ring.classList.add("mini");});
-  el.addEventListener("mouseleave",function(){ring.classList.remove("mini");});
- });
  document.querySelectorAll("[data-cursor]").forEach(function(el){
   if(el.dataset.cb2)return;el.dataset.cb2=1;
-  el.addEventListener("mouseenter",function(){ring.querySelector("span").textContent=el.getAttribute("data-cursor");ring.classList.add("big");});
+  el.addEventListener("mouseenter",function(){ring.querySelector("span").textContent=el.getAttribute("data-cursor");ring.classList.remove("mini");ring.classList.add("big");});
   el.addEventListener("mouseleave",function(){ring.classList.remove("big");});
+ });
+ document.querySelectorAll("a,button,input").forEach(function(el){
+  if(el.dataset.cb||el.hasAttribute("data-cursor"))return;el.dataset.cb=1;
+  el.addEventListener("mouseenter",function(){if(!ring.classList.contains("big"))ring.classList.add("mini");});
+  el.addEventListener("mouseleave",function(){ring.classList.remove("mini");});
  });
 }
 bindCursorTargets();
