@@ -220,10 +220,15 @@ html[data-theme="light"] .proj a{color:#3f6212}
 .teach-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative;z-index:1}
 .goalbar{height:14px;border-radius:99px;background:rgba(127,140,160,.25);overflow:hidden;margin:14px 0 8px}
 .goalbar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:18px}
-.day{aspect-ratio:1;border-radius:9px;background:rgba(127,140,160,.22);transition:.25s}
-.day.on{background:var(--grad)}
-.day:hover{transform:scale(1.18)}
+.streak-status{display:flex;align-items:center;gap:10px;margin-top:16px;font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:600;color:var(--teal)}
+html[data-theme="light"] .streak-status{color:#0f766e}
+.daygrid{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;margin-top:14px}
+.day{aspect-ratio:1;border-radius:3.5px;background:rgba(127,140,160,.22);position:relative;transition:transform .25s,opacity .45s}
+.day.on{background:var(--grad);opacity:.15;transform:scale(.55)}
+.daygrid.inview .day.on{opacity:1;transform:scale(1);transition-delay:var(--d,0ms)}
+.day:hover{transform:scale(1.7);z-index:2;transition-delay:0s}
+.day.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--lime);z-index:1;animation:todayPulse 2.2s ease-in-out infinite}
+@keyframes todayPulse{50%{box-shadow:0 0 0 2px var(--bg),0 0 0 6px rgba(163,230,53,.45)}}
 
 /* contact */
 .contact{text-align:center;padding:110px 0 80px}
@@ -259,10 +264,14 @@ section{padding:64px 0 14px}
 .chip-float{font-size:12px;padding:7px 12px}
 .emailbox{border-radius:24px;padding:16px}
 .term-body{min-height:220px}
+.daygrid{grid-template-columns:repeat(20,1fr);gap:3px}
+.day{border-radius:2.5px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 .reveal{opacity:1;transform:none}
+.day.on{opacity:1;transform:none}
+.day.today{animation:none!important}
 #cursorDot,#cursorRing{display:none!important}
 }
 </style>
@@ -440,13 +449,14 @@ section{padding:64px 0 14px}
 <h2 style="margin-top:12px">Python, in the language<br/>you <span class="grad">think in.</span></h2>
 <p style="color:var(--muted);font-size:17px">Launched 21 December 2026: one Python concept every day for 365 days, explained in simple Hindi with concrete examples. Plus “Kaam Ka Tool” — a weekly look at tools that genuinely help students and coders, checked properly before I recommend them.</p>
 <div style="margin-top:26px">
-<div style="display:flex;justify-content:space-between;font-weight:800;flex-wrap:wrap;gap:8px"><span>🎯 Goal: 100K followers</span><span class="mono" style="color:var(--muted)">by 21 Feb 2027</span></div>
-<div class="goalbar"><i id="goalFill"></i></div>
-<p style="color:var(--muted);font-size:14px">Day by day, reel by reel — organic growth only.</p>
+<div style="display:flex;justify-content:space-between;font-weight:800;flex-wrap:wrap;gap:8px"><span>🎯 Goal: 100K followers</span><span class="mono" style="color:var(--muted)">by 21 Feb 2027 · <span id="goalPct"></span></span></div>
+<div class="goalbar" role="progressbar" aria-label="Progress through the 100K goal sprint" aria-valuemin="0" aria-valuemax="100" id="goalBar"><i id="goalFill"></i></div>
+<p style="color:var(--muted);font-size:14px" id="goalStatus">Day by day, reel by reel — organic growth only.</p>
 </div></div>
 <div>
 <h3 style="font-family:Sora,sans-serif;font-size:20px">The 365-day streak</h3>
-<p style="color:var(--muted);font-size:15px;margin-top:6px">Every square is a day. The first ones are already lit — the rest get filled, one upload at a time.</p>
+<p style="color:var(--muted);font-size:15px;margin-top:6px">Every square is a day — it lights up on its own, one upload at a time.</p>
+<p class="streak-status"><span class="dotlive" aria-hidden="true"></span><span id="streakStatus" aria-live="polite"></span></p>
 <div class="daygrid" id="dayGrid" aria-hidden="true"></div>
 <div class="tags" style="margin-top:20px"><span class="tag">📅 Daily reels</span><span class="tag">🛠️ Kaam Ka Tool · weekly</span><span class="tag">🎠 Advanced carousels</span></div>
 </div>
@@ -563,6 +573,48 @@ else{
  })();
 }
 
+/* teaching streak + goal sprint — auto-updates by IST date, no manual edits */
+var DAY_MS=86400000;
+var SERIES_START=Date.UTC(2026,11,21); /* 21 Dec 2026 = Day 1 */
+var GOAL_TARGET=Date.UTC(2027,1,21);   /* 21 Feb 2027 */
+function istTodayUTC(){
+ try{
+  var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  var v={};parts.forEach(function(p){v[p.type]=+p.value;});
+  return Date.UTC(v.year,v.month-1,v.day);
+ }catch(e){
+  var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
+ }
+}
+var elapsedDays=Math.round((istTodayUTC()-SERIES_START)/DAY_MS);
+var litDays=Math.max(0,Math.min(365,elapsedDays+1));
+var dayFmt=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+var dayGridEl=document.getElementById("dayGrid"),gridHtml="";
+for(var di=0;di<365;di++){
+ var isToday=di===elapsedDays;
+ gridHtml+='<span class="day'+(di<litDays?" on":"")+(isToday?" today":"")+'" style="--d:'+Math.min(di*12,900)+'ms" title="Day '+(di+1)+" · "+dayFmt.format(new Date(SERIES_START+di*DAY_MS))+(isToday?" · today":"")+'"></span>';
+}
+dayGridEl.innerHTML=gridHtml;
+if(reduced)dayGridEl.classList.add("inview");
+var streakStatus=document.getElementById("streakStatus");
+if(elapsedDays<0){streakStatus.textContent="Starts 21 Dec 2026 · 365 days ahead";}
+else if(litDays>=365&&elapsedDays>364){streakStatus.textContent="365 of 365 · series complete 🎉";}
+else if(litDays===365){streakStatus.textContent="Day 365 of 365 · final day";}
+else{streakStatus.textContent="Day "+litDays+" of 365 · "+(365-litDays)+" days to go";}
+
+/* goal bar = honest time progress through the sprint (no live follower count on a static site) */
+var sprintTotal=Math.round((GOAL_TARGET-SERIES_START)/DAY_MS)+1;
+var sprintDay=elapsedDays+1;
+var goalPct=Math.max(0,Math.min(100,Math.round((sprintDay/sprintTotal)*100)));
+if(elapsedDays<0)goalPct=0;
+document.getElementById("goalPct").textContent=goalPct+"%";
+document.getElementById("goalBar").setAttribute("aria-valuenow",goalPct);
+var goalStatus=document.getElementById("goalStatus");
+if(elapsedDays<0){goalStatus.textContent="The sprint starts 21 Dec 2026 · organic growth only.";}
+else if(sprintDay>sprintTotal){goalStatus.textContent="The "+sprintTotal+"-day sprint is complete — day by day, reel by reel, organic growth only.";}
+else if(sprintDay===sprintTotal){goalStatus.textContent="Day "+sprintDay+" of the "+sprintTotal+"-day sprint · final day · organic growth only.";}
+else{goalStatus.textContent="Day "+sprintDay+" of the "+sprintTotal+"-day sprint · "+(sprintTotal-sprintDay)+" days left · organic growth only.";}
+
 /* reveal + counters + goal */
 function animateCount(el){
  var to=+el.getAttribute("data-to"),start=null;
@@ -576,16 +628,12 @@ var io=new IntersectionObserver(function(entries){
   if(!e.isIntersecting)return;
   e.target.classList.add("inview");
   e.target.querySelectorAll(".count").forEach(function(c){if(!c.dataset.done){c.dataset.done=1;reduced?c.textContent=(+c.dataset.to).toLocaleString("en-IN"):animateCount(c);}});
-  if(e.target.querySelector("#goalFill")||e.target.id==="teaching"){var g=document.getElementById("goalFill");if(g)g.style.width="18%";}
+  if(e.target.querySelector("#goalFill")||e.target.id==="teaching"){var g=document.getElementById("goalFill");if(g)g.style.width=goalPct+"%";}
+  if(dayGridEl&&e.target.contains(dayGridEl))dayGridEl.classList.add("inview");
   io.unobserve(e.target);
  });
 },{threshold:.16});
 document.querySelectorAll(".reveal,.sec-head,#teaching .teach").forEach(function(el){io.observe(el);});
-
-/* day grid */
-var dg=document.getElementById("dayGrid"),html="";
-for(var i=0;i<70;i++){html+='<span class="day'+(i<7?" on":"")+'"></span>';}
-dg.innerHTML=html;
 
 /* projects */
 var GH="https://github.com/aadeshlokhande";
